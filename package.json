@@ -18,7 +18,7 @@
     "@lucide/vue": "catalog:",
     "@vulkano/core": "catalog:",
     "concurrently": "catalog:",
-    "dotenv": "^18.0.9",
+    "dotenv": "^18.0.10",
     "pinia": "catalog:",
     "vite-plugin-dev-manifest": "catalog:",
     "vue": "catalog:",
