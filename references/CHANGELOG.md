@@ -10,6 +10,16 @@ Entry format:
 - **Changed:** template-owned files added, removed, or changed.
 - **Migration:** steps for project-owned files (`PROJECT.md`, `README.md`, `.env.example`). Write each as a condition plus an action ("if X, do Y") so it can be skipped when the project already satisfies it. Omit if none.
 
+## 2026-12-18 — Node 26
+
+**Changed:**
+
+- Minimum Node raised to 26: `package.json` `engines` (`>=26`), `.nvmrc` (`v26`), `Dockerfile` (`node:26-alpine`), `nixpacks.toml` (`nodejs_26`), `README.md` badge and runtime lines, `AGENTS.md` § Security.
+
+**Migration:**
+
+- If `package.json` `engines.node` is `>=24`: set it to `>=26`; same for `.nvmrc`, `Dockerfile` (`node:26-alpine`) and `nixpacks.toml` (`nodejs_26`) when the project has them.
+
 ## 2026-12-18 — Prompt audit: skills and reviewer cleanup
 
 **Changed:**

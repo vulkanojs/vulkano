@@ -48,7 +48,7 @@ DRY, KISS, small single-purpose units. Intentionally unused variables get a `_` 
 - Never commit credentials, API keys, tokens, private keys or production config. Treat untracked local config as sensitive.
 - Request data is untrusted: validate type, range and business rules at the boundary. Filtering is not authorization.
 - Enforce authentication and authorization on every protected action server-side — routes, navigation and client controls are not the boundary.
-- `package.json` / `pnpm-lock.yaml` changes are security-sensitive: keep Node `>=24` compatibility, check the dependency's purpose and maintenance.
+- `package.json` / `pnpm-lock.yaml` changes are security-sensitive: keep Node `>=26` compatibility, check the dependency's purpose and maintenance.
 
 ## Safety
 

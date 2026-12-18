@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--ready-Claude%20Code-ff5722?style=for-the-badge" alt="AI-ready">
-  <img src="https://img.shields.io/badge/Node-%3E%3D24-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node >=24">
+  <img src="https://img.shields.io/badge/Node-%3E%3D26-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node >=26">
   <img src="https://img.shields.io/badge/Vue-3-42b883?style=for-the-badge&logo=vue.js&logoColor=white" alt="Vue 3">
   <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
 </p>
@@ -62,7 +62,7 @@ Full folder layout: see **[references/AGENTS/ARCHITECTURE.md](references/AGENTS/
 
 | Layer     | Technology                                               |
 | --------- | -------------------------------------------------------- |
-| Runtime   | Node.js >=24, pnpm                                       |
+| Runtime   | Node.js >=26, pnpm                                       |
 | Backend   | Express 5, Mongoose, Socket.io, JWT, i18n, @vulkano/core |
 | Frontend  | Vue 3, Vue Router, JS Vanilla, Vite                      |
 | Styling   | SCSS, Foundation Sites                                   |
@@ -257,7 +257,7 @@ docker compose --profile local-db up --build
 
 Point Coolify at this repo and pick a build pack in the app settings:
 
-- **Nixpacks** (Coolify's default) — builds from `nixpacks.toml` (Node 24, `pnpm install --frozen-lockfile`, `pnpm run build`, starts with `pnpm run start`).
+- **Nixpacks** (Coolify's default) — builds from `nixpacks.toml` (Node 26, `pnpm install --frozen-lockfile`, `pnpm run build`, starts with `pnpm run start`).
 - **Dockerfile** — builds the repo's `Dockerfile`.
 - **Docker Compose** — builds from `docker-compose.yml`, which builds the `Dockerfile`.
 
