@@ -10,6 +10,17 @@ Entry format:
 - **Changed:** template-owned files added, removed, or changed.
 - **Migration:** steps for project-owned files (`PROJECT.md`, `README.md`, `.env.example`). Write each as a condition plus an action ("if X, do Y") so it can be skipped when the project already satisfies it. Omit if none.
 
+## 2026-12-18 — Prompt audit: skills and reviewer cleanup
+
+**Changed:**
+
+- `.claude/agents/vulkano-reviewer.md`: the changelog check follows `WORKFLOW.md` § Git (root `CHANGELOG.md` in a project, `references/CHANGELOG.md` in the template repo) instead of always asking for the root file.
+- Skills submodule: `vulkano-frontend-css` states that "no Flexbox" is enforced by `test/conventions.test.js` (was "a recommendation"); `vulkano-frontend-form` drops the in-body MANDATORY load line and the stale "redesign" condition on date fields; `vulkano-frontend-component` drops a MANDATORY marker; `vulkano-backend-model` § After writing is one consistent checklist.
+
+**Migration:**
+
+- If `.claude/agents/vulkano-reviewer.md` still says `` `CHANGELOG.md` entry present ``: replace that line with the template's.
+
 ## 2026-10-14 — Changelog: drop empty Migration blocks
 
 **Changed:**

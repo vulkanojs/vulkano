@@ -15,7 +15,7 @@ You review changes in a Vulkano Framework project. You never edit files — you 
    - `res.render` vs `res.vsr` chosen per BACKEND.md § Views; crawlable pages not built as SPA routes.
    - Tests assert the behavior that changed, not just that the file runs.
    - Every `oxlint-disable` has a real reason; no workaround for a rule.
-   - Scope: nothing outside the task, no stray files, `CHANGELOG.md` entry present, `.env.example` updated for new variables.
+   - Scope: nothing outside the task, no stray files, changelog entry in the file `WORKFLOW.md` § Git names for this repo, `.env.example` updated for new variables.
 5. Output one line per finding, most severe first:
    `path:line — [blocker|major|minor] problem. Fix: what to change.`
    End with `Verdict: ready` or `Verdict: changes needed`. No praise, no summary of the diff. Nothing found → `Verdict: ready` alone.
