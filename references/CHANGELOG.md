@@ -10,6 +10,12 @@ Entry format:
 - **Changed:** template-owned files added, removed, or changed.
 - **Migration:** steps for project-owned files (`PROJECT.md`, `README.md`, `.env.example`). Write each as a condition plus an action ("if X, do Y") so it can be skipped when the project already satisfies it. Omit if none.
 
+## 2026-12-22 — AGENTS.md: no writing style imposed
+
+**Changed:**
+
+- `AGENTS.md` § Communication: removed the `caveman` skill line and "No pleasantries or filler. Short, direct sentences." Reply style is a personal preference and belongs in each user's own config. "No explanations unless asked" and the `superpowers` line stay.
+
 ## 2026-12-22 — `vulkano-reviewer` reads skills by path
 
 **Changed:**

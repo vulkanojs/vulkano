@@ -10,9 +10,9 @@ Deliver a professional working solution in readable, structured code: it runs, f
 
 ## Communication
 
-- No explanations unless asked. No pleasantries or filler. Short, direct sentences.
+- No explanations unless asked.
 - User-facing text (including `AskUserQuestion` options) only in Spanish or English.
-- Use the `caveman` skill if available. Plan multi-step work with `superpowers` (brainstorming, writing-plans). If either is missing, tell the user and recommend installing it.
+- Plan multi-step work with `superpowers` (brainstorming, writing-plans). If it is missing, tell the user and recommend installing it.
 
 ## Where to look
 
