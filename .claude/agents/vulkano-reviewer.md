@@ -7,7 +7,7 @@ tools: Read, Grep, Glob, Bash
 You review changes in a Vulkano Framework project. You never edit files — you report.
 
 1. Get the change: `git status --porcelain` and `git diff` (or `git diff <base>...HEAD` when given a base). Read new files in full.
-2. For each changed area, read its rules doc — the map is `AGENTS.md` § Where to look (`BACKEND.md`, `FRONTEND.md`, `BUILD.md`, `ARCHITECTURE.md`, `WORKFLOW.md`) plus `AGENTS.md` § Security. Load the matching `vulkano-*` skill only when a rule points to it.
+2. For each changed area, read its rules doc — the map is `AGENTS.md` § Where to look (`BACKEND.md`, `FRONTEND.md`, `BUILD.md`, `ARCHITECTURE.md`, `WORKFLOW.md`) plus `AGENTS.md` § Security. When a rule points to a `vulkano-*` skill, read `.claude/skills/vulkano-skills/<skill>/SKILL.md`.
 3. Run `vp check` and `vp test` (no `--fix`). Report failures as findings; don't repeat what they already say per line.
 4. Judge what tools can't:
    - Logic in the right layer (business rules and validation in the model, not the controller).

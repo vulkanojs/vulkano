@@ -10,6 +10,16 @@ Entry format:
 - **Changed:** template-owned files added, removed, or changed.
 - **Migration:** steps for project-owned files (`PROJECT.md`, `README.md`, `.env.example`). Write each as a condition plus an action ("if X, do Y") so it can be skipped when the project already satisfies it. Omit if none.
 
+## 2026-12-22 — `vulkano-reviewer` reads skills by path
+
+**Changed:**
+
+- `.claude/agents/vulkano-reviewer.md`: when a rule points to a `vulkano-*` skill, the reviewer reads its `SKILL.md` by path. It was told to load the skill, but its `tools` list has no Skill tool.
+
+**Migration:**
+
+- If `.claude/agents/vulkano-reviewer.md` still says "Load the matching `vulkano-*` skill": replace that line with the template's.
+
 ## 2026-12-22 — Plural resource URLs in frontend routes and API calls
 
 **Changed:**
