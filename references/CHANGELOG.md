@@ -20,6 +20,19 @@ Entry format:
 
 - If `.claude/agents/vulkano-reviewer.md` still says "Load the matching `vulkano-*` skill": replace that line with the template's.
 
+## 2026-12-22 — Script tests all under `test/scripts/`
+
+**Changed:**
+
+- `test/clean.test.js` moved to `test/scripts/clean.test.js`, the layout `ARCHITECTURE.md` and `vulkano-testing` already document (`test/app/`, `test/frontend/`, `test/scripts/`).
+- `test/conventions.test.js`: two new cases. Every `scripts/*.js` needs `test/scripts/<script>.test.js`, and the root of `test/` holds only `app/`, `frontend/`, `scripts/`, `helpers/` and `conventions.test.js`.
+
+**Migration:**
+
+- If `test/clean.test.js` exists: move it to `test/scripts/` and change its import to `../../scripts/clean.js`.
+- If a `scripts/*.js` file has no test: add `test/scripts/<script>.test.js`.
+- If the root of `test/` has other files or folders: move them to the folder that mirrors their source, or add the name to `TEST_ROOT` in `test/conventions.test.js` when the project needs it there.
+
 ## 2026-12-22 — Plural resource URLs in frontend routes and API calls
 
 **Changed:**

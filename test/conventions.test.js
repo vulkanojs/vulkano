@@ -9,6 +9,7 @@ import { entries } from '../vite.entries.mjs';
 const root = path.resolve(__dirname, '..');
 
 const APP_DIRS = ['config', 'controllers', 'models', 'services', 'views'];
+const TEST_ROOT = ['app', 'frontend', 'scripts', 'helpers', 'conventions.test.js'];
 const ENTRYPOINT_DIRS = ['scss', 'components', 'layouts', 'views', 'store', 'composables', 'utils'];
 
 function dirs(dir) {
@@ -86,6 +87,24 @@ describe('conventions', () => {
       .filter((test) => !fs.existsSync(path.join(root, test)));
 
     expect(missing).toEqual([]);
+  });
+
+  // vulkano-testing § Directory layout: scripts/<script>.test.js
+  it('every script has its test', () => {
+    const missing = walk('scripts', /\.js$/)
+      .map((file) => path.join('test', file.replace(/\.js$/, '.test.js')))
+      .filter((test) => !fs.existsSync(path.join(root, test)));
+
+    expect(missing).toEqual([]);
+  });
+
+  // ARCHITECTURE.md § Project structure: test/ mirrors app/, frontend/ and scripts/
+  it('test/ holds only the mirrored folders and helpers', () => {
+    const extra = fs
+      .readdirSync(path.join(root, 'test'))
+      .filter((name) => !name.startsWith('.') && !TEST_ROOT.includes(name));
+
+    expect(extra).toEqual([]);
   });
 
   // BACKEND.md: models/services are auto-loaded globals — checkJs needs each declared.

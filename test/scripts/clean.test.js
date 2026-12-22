@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import clean from '../scripts/clean.js';
+import clean from '../../scripts/clean.js';
 
 const {
   keepWebsiteOnly,
