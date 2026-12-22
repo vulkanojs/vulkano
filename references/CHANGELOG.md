@@ -10,6 +10,18 @@ Entry format:
 - **Changed:** template-owned files added, removed, or changed.
 - **Migration:** steps for project-owned files (`PROJECT.md`, `README.md`, `.env.example`). Write each as a condition plus an action ("if X, do Y") so it can be skipped when the project already satisfies it. Omit if none.
 
+## 2026-12-22 — Plural resource URLs in frontend routes and API calls
+
+**Changed:**
+
+- Skills submodule: API calls in the `vulkano-frontend-component`, `vulkano-frontend-store` and `vulkano-frontend-router` examples use plural resources (`/products`, `/events`), matching the plural controller filenames (`ProductsController.js`, served at `/api/products`). They used the singular, a path the convention never registers.
+- Same skills and `FRONTEND.md` § Routes: Vue page routes and view folders are plural for resources (`/products/list`, `views/Products/List.vue`). Non-resource pages keep their name (`/home`, `/inicio`, `/login`). Models and stores stay singular (`Product`, `useProductStore`).
+
+**Migration:**
+
+- If a `frontend/` API call uses a singular resource path (`$api.get('/product')`) and its controller is plural (`ProductsController.js`): change the call to the plural path.
+- If a Vue resource route or view folder is singular (`/product/list`, `views/Product/`): new ones go plural; rename existing ones only if the user agrees, since it changes public URLs (update links and add redirects).
+
 ## 2026-12-18 — Node 26
 
 **Changed:**
