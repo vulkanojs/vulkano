@@ -10,6 +10,14 @@ Entry format:
 - **Changed:** template-owned files added, removed, or changed.
 - **Migration:** steps for project-owned files (`PROJECT.md`, `README.md`, `.env.example`). Write each as a condition plus an action ("if X, do Y") so it can be skipped when the project already satisfies it. Omit if none.
 
+## 2026-12-23 — Dependency updates
+
+**Changed:**
+
+- `pnpm-workspace.yaml`: `vite-plus` 1.11.1 with `vite` (`vite-plus-core`) 8.4.4001, `vue` 3.5.48, `vue-router` 5.7.6, `pinia` 4.1.1, `@vitejs/plugin-vue` 6.1.2, `@lucide/vue` 1.94.0. `vitest` stays at 5.1.2 and `sass` at 1.109.0 (2.x is a major, not evaluated yet).
+- `pnpm-workspace.yaml`: removed the expired `express-useragent` exception from `minimumReleaseAgeExclude`.
+- `package.json`: `packageManager` is `pnpm@12.30.1`.
+
 ## 2026-12-23 — PM2 deploy always builds the frontend
 
 **Changed:**
