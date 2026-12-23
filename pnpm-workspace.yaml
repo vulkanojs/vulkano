@@ -21,7 +21,7 @@ catalog:
   sharp: ^0.35.6
   '@vitejs/plugin-vue': ^6.1.2
   nodemon: ^3.1.14
-  sass: 1.109.0
+  sass: 2.2.0
   concurrently: ^10.1.0
   vue: ^3.5.48
   vue-router: 5.7.6
@@ -29,16 +29,11 @@ catalog:
   '@vulkano/core': 2.4.1
   '@lucide/vue': 1.94.0
 overrides:
+  # vite still declares sass ^1.70.0; 2.x builds the same CSS here. Remove once vite accepts 2.x
+  'sass:peer': ^1.70.0 || ^2.0.0
   qs: '>=6.16.1'
   # nodemon 3.1.14 pins minimatch ^10 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4); fixed in 11.0.8
   'minimatch@>=7 <11.0.8': ^11.0.8
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: '*'
-    vitest: '*'
 allowBuilds:
   '@parcel/watcher': true
   '@vulkano/core': true

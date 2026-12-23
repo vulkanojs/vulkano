@@ -10,6 +10,20 @@ Entry format:
 - **Changed:** template-owned files added, removed, or changed.
 - **Migration:** steps for project-owned files (`PROJECT.md`, `README.md`, `.env.example`). Write each as a condition plus an action ("if X, do Y") so it can be skipped when the project already satisfies it. Omit if none.
 
+## 2026-12-23 — sass 2, `vite-plus/test` imports, no `peerDependencyRules`
+
+**Changed:**
+
+- `pnpm-workspace.yaml`: `sass` 2.2.0 (compiled CSS is unchanged). Override `sass:peer` accepts 2.x because `vite` still declares `^1.70.0`; remove it once `vite` accepts 2.x.
+- `pnpm-workspace.yaml`: removed `peerDependencyRules`. pnpm 13 won't read it and no peer conflict needs it anymore.
+- `test/`: tests import from `vite-plus/test` instead of `vitest`, as `vite-plus` 1.11 asks.
+
+**Migration:**
+
+- If a test imports from `'vitest'`: change it to `'vite-plus/test'`.
+- If the project moves to `sass` 2: replace `/` division with `math.div()` or `calc()`, and removed color functions (`lighten()`, `darken()`, etc) with `color.adjust()` or `color.scale()`. Then compare the built CSS.
+- If `pnpm-workspace.yaml` has `peerDependencyRules`: remove it, run `pnpm install` and `pnpm peers check`; use `overrides` with `:peer` for any conflict left.
+
 ## 2026-12-23 — Dependency updates
 
 **Changed:**

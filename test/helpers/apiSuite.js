@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vite-plus/test';
 
 // Shared cases for each entrypoint's Api.js (frontend/<entrypoint>/Api.js).
 // fetch is stubbed — never hits the network.

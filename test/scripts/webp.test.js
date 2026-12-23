@@ -1,7 +1,7 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach } from 'vite-plus/test';
 import webpModule from '../../scripts/webp.js';
 
 const { filterConvertibleImages, toPublicPath, rewriteReferences, run } = webpModule;
