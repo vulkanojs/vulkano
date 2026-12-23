@@ -17,6 +17,7 @@ Rules only. Worked code lives in the skills named per section — they load auto
 
 - The library (shadcn-vue, Element Plus, …) is a project choice: `PROJECT.md` § Frontend conventions, else check `package.json`.
 - Installed → every input, button, dialog, confirm and toast goes through it. Vendored code lives in `components/ui/`, split like any component, never edited for one screen (compose or extend it).
+- Icons: `@lucide/vue` (already installed), named imports only — `import { Search } from '@lucide/vue'`, never `import *`. No second icon package or hand-pasted SVG for an icon it already has. If the UI library ships its own icon set, use that one instead. Icon-only button → `aria-label`.
 - `views/DesignSystem/Index.vue` (route `/design-system`, dev only) = the entrypoint's design system page and component catalog — check it before building a new one; add each new reusable component to it.
 - Never `window.confirm`/`alert`/`prompt` — use the library's confirm/message components, or one shared custom modal if none is installed. Enforced by lint (`oxlint.config.mts`). Unavoidable case → per-line exception with a reason: `// oxlint-disable-next-line no-restricted-properties -- <reason>` (`no-restricted-globals` for bare `confirm()`); never per-file.
 

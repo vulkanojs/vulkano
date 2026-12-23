@@ -10,6 +10,12 @@ Entry format:
 - **Changed:** template-owned files added, removed, or changed.
 - **Migration:** steps for project-owned files (`PROJECT.md`, `README.md`, `.env.example`). Write each as a condition plus an action ("if X, do Y") so it can be skipped when the project already satisfies it. Omit if none.
 
+## 2026-12-23 — Icons: `@lucide/vue` documented as the default
+
+**Changed:**
+
+- `references/AGENTS/FRONTEND.md` § UI library and reuse: icons come from `@lucide/vue` (already in `package.json`) with named imports, unless the UI library ships its own set. The package was installed but no doc mentioned it.
+
 ## 2026-12-23 — sass 2, `vite-plus/test` imports, no `peerDependencyRules`
 
 **Changed:**
