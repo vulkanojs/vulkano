@@ -229,6 +229,14 @@ The project ships with an `ecosystem.config.js` for PM2:
 pm2 start ecosystem.config.js
 ```
 
+To update a running server by hand, always run the build explicitly. `pnpm install` skips `postinstall` (and its `vp build`) when dependencies are already up to date:
+
+```bash
+pnpm install --frozen-lockfile && pnpm run build && pm2 startOrRestart ecosystem.config.js --only vulkano
+```
+
+`pm2 deploy` runs the same steps through `post-deploy` in `ecosystem.config.js`.
+
 ### Docker
 
 Build and run the production image directly:

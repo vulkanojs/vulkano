@@ -10,6 +10,18 @@ Entry format:
 - **Changed:** template-owned files added, removed, or changed.
 - **Migration:** steps for project-owned files (`PROJECT.md`, `README.md`, `.env.example`). Write each as a condition plus an action ("if X, do Y") so it can be skipped when the project already satisfies it. Omit if none.
 
+## 2026-12-23 — PM2 deploy always builds the frontend
+
+**Changed:**
+
+- `ecosystem.config.js`: `post-deploy` (production and staging) runs `pnpm install --frozen-lockfile && pnpm run build` before restarting PM2. It ran `npm install` and relied on `postinstall` for the build, but pnpm skips `postinstall` when dependencies are already up to date, so code-only deploys kept the old bundle.
+- `README.md` § PM2 (SSH): documents the manual update command.
+
+**Migration:**
+
+- If `post-deploy` in `ecosystem.config.js` (or any deploy script) installs without an explicit build: change it to `pnpm install --frozen-lockfile && pnpm run build && pm2 ...`.
+- If the server's `node_modules` was installed with npm: make sure pnpm is available there and delete `node_modules` once before the next deploy.
+
 ## 2026-12-22 — AGENTS.md: no writing style imposed
 
 **Changed:**

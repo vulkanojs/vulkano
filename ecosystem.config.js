@@ -34,7 +34,7 @@ module.exports = {
       'pre-setup':
         'echo "commands or local script path to be run on the host before the setup process starts"',
       'post-deploy':
-        'echo yes | npm install && pm2 startOrRestart ecosystem.config.js --only vulkano && pm2 save'
+        'pnpm install --frozen-lockfile && pnpm run build && pm2 startOrRestart ecosystem.config.js --only vulkano && pm2 save'
     },
 
     staging: {
@@ -47,7 +47,7 @@ module.exports = {
       'pre-setup':
         'echo "commands or local script path to be run on the host before the setup process starts"',
       'post-deploy':
-        'echo yes | npm install && pm2 startOrRestart ecosystem.config.js --only vulkano-staging && pm2 save'
+        'pnpm install --frozen-lockfile && pnpm run build && pm2 startOrRestart ecosystem.config.js --only vulkano-staging && pm2 save'
     }
   }
 };
